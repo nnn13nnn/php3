@@ -40,6 +40,10 @@
 
     const responses = {
      'γεια' : 'Γειά',
+      'επικοινωνία' : 'το μαιλ μου ειναι gg@yahoo.com',
+      'ποιο ειναι το εμαιλ σου' : 'το μαιλ μου ειναι gg@yahoo.com',
+      'ποιο ειναι το email σου' :  'το μαιλ μου ειναι gg@yahoo.com',
+      'ωράριο λειτουργίας ' : 'είναι 10.00-18.00' 
       'καλημερα' : 'Καλημέρα',
       'αντίο' : 'Αντίο'
       
@@ -67,7 +71,7 @@
         return responses[cleanText];
       }
 
-      return 'Δεν καταλαβαίνω';
+      return 'Ρωτήστε κάτι από επικοιnωνία ,mail ή ωράριο ';
     }
 
     chatForm.addEventListener('submit', function(event) {
