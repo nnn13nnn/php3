@@ -61,7 +61,10 @@
       if (cleanText.includes('ώρα') || cleanText.includes('ωρα')) {
         return 'Είναι ώρα για δουλειά';
       }
-
+      if (cleanText.includes('εορταστικό') || cleanText.includes('εορταστικο')) {
+        return 'Είναι 10-21';
+      }
+   
       return 'Δεν καταλαβαίνω';
     }
 
