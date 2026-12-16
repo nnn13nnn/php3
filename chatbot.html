@@ -54,8 +54,12 @@
     function getBotResponse(userText) {
       const cleanText = userText.toLowerCase().trim();
 
-      if (cleanText.includes('γεια') || cleanText.includes('γειά') || cleanText.includes('καλημέρα')) {
+      if (cleanText.includes('γεια') || cleanText.includes('γειά') || cleanText.includes('καλημέρα') || cleanText.includes('καλημερα')) {
         return 'Γειά!';
+      }
+
+      if (cleanText.includes('ώρα') || cleanText.includes('ωρα')) {
+        return 'Είναι ώρα για δουλειά';
       }
 
       return 'Δεν καταλαβαίνω';
