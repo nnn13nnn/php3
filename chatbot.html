@@ -12,7 +12,7 @@
 
   <div class="position-fixed bottom-0 end-0 m-3 z-3 d-flex flex-column align-items-end">
    
-    <div class="card border-2 shadow-lg mb-2 d-none" id="chat-box" style="width: 340px; max-width: calc(100vw - 2rem);">
+    <div class="card border-2 shadow-lg mb-2 d-none" id="chat-box" style="width: 340px;">
       <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
         <h5 class="mb-0">ChatBot</h5>
         <button type="button" class="btn-close btn-close-white" id="close-chat" aria-label="Κλείσιμο"></button>
@@ -45,10 +45,42 @@
   </div>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
   <script>
+   const chatBox = document.getElementById('chat-box');
+    const toggleChatBtn = document.getElementById('toggle-chat');
     const chatForm = document.getElementById('chat-form');
     const chatMessages = document.getElementById('chat-messages');
     const userInput = document.getElementById('user-input');
 
+    let userInteracted = false ;
+    function openChat () {
+      chatBox.classList.remove('d-none');
+      userInput.focus();
+    }
+
+     function closeChat() {
+        chatBox.classList.add('d-none');
+
+     }
+
+      setTimeout(function() {
+        if(!userInteracted) {
+          openChat();
+
+        
+      }, 5000);
+
+
+    toggleChatBtn.addEventListener('click', function() {
+     userInteracted = true ;
+      if(chatBox.classList.contains('d-none')) {
+        openChat();
+      }
+      else {
+        closeChat();
+      }
+      
+    });
+    
     function addMessage(text, sender) {
       const messageDiv = document.createElement('div');
       const senderClasses = (sender === 'user') 
