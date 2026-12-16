@@ -60,6 +60,20 @@ const cleanText = userText.toLowerCase().trim();
    
  }
 
+   chatFOrm.addEventListener('submit, function(event) {
+
+      const messageText = userInput.value.trim();
+   if (messageText === ") return ;
+       addMessage(messageText,'user');
+   userInput.value=";
+     userInput.focus();
+
+   setTimout(function() {
+ const botReply = getBotResponse(messageText);
+     addMessage(botReply,'bot');
+},1000);
+   });
+
    
    
  </script>
